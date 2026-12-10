@@ -27,15 +27,18 @@
 - `/health` returned `database=connected`, `status=healthy`
 - SQLite record remained visible after container restart
 - Visible `BU Karachi` update rebuilt and redeployed successfully
+- WSL2 Ubuntu 26.04.1 verified
+- Ansible Core 2.22.1 verified
+- Ansible syntax check passed
+- First Ansible run passed: 5 tasks, 3 changed
+- Second Ansible run passed with `changed=0`, proving idempotency
 
 ## Pending or Not Yet Verified
 
-- Ubuntu first-time account setup
-- Ansible installation and syntax check
-- Ansible playbook first and second runs
 - GitHub repository creation and push
 - GitHub Actions success run
 - Genuine screenshot evidence
+- Terraform destroy demonstration, if required
 
 ## Remaining Infrastructure Cleanup
 
