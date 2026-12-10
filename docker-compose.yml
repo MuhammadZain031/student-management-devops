@@ -1,0 +1,32 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: student-management-app
+    ports:
+      - "5000:5000"
+    environment:
+      DATABASE_PATH: /app/data/students.db
+      SECRET_KEY: devops-local-development
+    volumes:
+      - student_data:/app/data
+    networks:
+      - student_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=2)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  student_data:
+    name: student_management_data
+    external: true
+
+networks:
+  student_network:
+    name: student_management_network
+    external: true

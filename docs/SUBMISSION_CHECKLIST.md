@@ -1,0 +1,22 @@
+# Final Submission Checklist
+
+- [ ] Open project in VS Code
+- [ ] Verify Python and pip
+- [ ] Verify Git identity
+- [ ] Verify Docker Desktop
+- [ ] Verify Terraform
+- [ ] Enable WSL and Ubuntu
+- [ ] Install and verify Ansible
+- [ ] Run all 8 automated tests
+- [ ] Initialize and commit Git repository
+- [ ] Create development and feature branches
+- [ ] Merge feature branch into development
+- [ ] Push to GitHub only after authorization
+- [ ] Verify GitHub Actions success
+- [ ] Apply Terraform Docker resources
+- [ ] Build and run Docker Compose
+- [ ] Verify `/health`
+- [ ] Demonstrate CRUD persistence after restart
+- [ ] Run Ansible twice and verify idempotency
+- [ ] Capture every genuine screenshot
+- [ ] Submit source, documentation, and evidence on time
