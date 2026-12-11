@@ -1,43 +1,30 @@
 ---
-- name: Configure the local Student Management environment
-  hosts: local
-  become: true
-  gather_facts: true
-
-  vars:
-    app_directory: /opt/devops-student-management
+- name: Configure Student Management Application Environment
+  hosts: app_servers
+  become: yes
 
   tasks:
-    - name: Ensure Python and container prerequisites are installed
+    - name: Install required system dependencies
       apt:
         name:
-          - python3
           - curl
+          - git
+          - openssl
+          - ca-certificates
         state: present
-        update_cache: true
+        update_cache: yes
+        cache_valid_time: 3600
 
-    - name: Create application directory
+    - name: Create application deployment directory
       file:
-        path: "{{ app_directory }}"
+        path: /opt/student-mgmt
         state: directory
-        owner: root
-        group: root
         mode: "0755"
 
-    - name: Create application environment configuration
+    - name: Configure application environment file
       copy:
-        dest: "{{ app_directory }}/app.env"
-        owner: root
-        group: root
-        mode: "0644"
+        dest: /opt/student-mgmt/.env
         content: |
-          DATABASE_PATH={{ app_directory }}/students.db
-          SECRET_KEY=local-ansible-development-key
-
-    - name: Create persistent database directory
-      file:
-        path: "{{ app_directory }}/data"
-        state: directory
-        owner: root
-        group: root
-        mode: "0755"
+          APP_ENV=production
+          APP_PORT=5000
+        mode: "0644"
